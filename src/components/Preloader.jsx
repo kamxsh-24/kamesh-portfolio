@@ -119,7 +119,7 @@ export default function Preloader({ onComplete }) {
                 KAMESH J
               </span>
               <span className="text-[10px] tracking-[0.35em] uppercase text-gold-400/80 font-mono">
-                Full Stack &middot; QA Automation
+                Full Stack &middot; Software Testing
               </span>
             </motion.div>
 

@@ -58,18 +58,16 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled ? 'py-2.5 sm:py-3' : 'py-4 sm:py-5'
-        }`}
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${scrolled ? 'py-2.5 sm:py-3' : 'py-4 sm:py-5'
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Main Navigation"
-            className={`flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all duration-300 ${
-              scrolled
+            className={`flex items-center justify-between px-4 sm:px-5 py-2.5 sm:py-3 rounded-full transition-all duration-300 ${scrolled
                 ? 'bg-[#0B0B0C]/85 backdrop-blur-xl border border-gold-500/20 shadow-[0_10px_35px_rgba(0,0,0,0.8),0_0_15px_rgba(212,175,55,0.1)]'
                 : 'bg-[#111111]/40 backdrop-blur-md border border-gold-500/10'
-            }`}
+              }`}
           >
             {/* Logo / Monogram & Role Subtitle */}
             <a
@@ -88,7 +86,7 @@ export default function Navbar() {
                 <span className="font-serif text-lg tracking-wider font-semibold text-[#FFF1B8] leading-[1.3]">
                   KAMESH J
                 </span>
-                <div className="h-4 relative overflow-hidden mt-1">
+                <div className="hidden lg:block h-4 relative overflow-hidden mt-1">
                   <AnimatePresence mode="wait">
                     <motion.span
                       key={role}
@@ -113,9 +111,8 @@ export default function Navbar() {
                   <button
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
-                    className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 rounded-full ${
-                      isActive ? 'text-[#FFF1B8]' : 'text-[#A3A3A3] hover:text-[#E5E5E5]'
-                    }`}
+                    className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors duration-200 rounded-full ${isActive ? 'text-[#FFF1B8]' : 'text-[#A3A3A3] hover:text-[#E5E5E5]'
+                      }`}
                   >
                     {item.label}
                     {isActive && (
@@ -136,7 +133,7 @@ export default function Navbar() {
               <button
                 onClick={toggleRole}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono border border-gold-500/20 bg-dark-900/60 text-gold-300 hover:border-gold-400/40 hover:bg-gold-500/10 transition-colors"
-                title="Click to cycle role focus (Full Stack -> QA -> SDE)"
+                title="Click to cycle role focus (Full Stack -> Testing -> SDE)"
               >
                 <Sparkles className="w-3 h-3 text-gold-400 animate-pulse" />
                 <span className="font-semibold">{modePillText}</span>
@@ -199,11 +196,10 @@ export default function Navbar() {
                   <button
                     key={item.id}
                     onClick={() => scrollTo(item.id)}
-                    className={`text-left py-2.5 px-4 rounded-xl text-lg font-serif tracking-wide transition-all ${
-                      isActive
+                    className={`text-left py-2.5 px-4 rounded-xl text-lg font-serif tracking-wide transition-all ${isActive
                         ? 'bg-gold-500/10 text-[#FFF1B8] border-l-2 border-gold-400 font-semibold'
                         : 'text-[#A3A3A3] hover:text-white'
-                    }`}
+                      }`}
                   >
                     {item.label}
                   </button>

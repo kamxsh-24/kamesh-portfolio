@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUp, Github, Linkedin, Code, Mail, Heart } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
+import EmailLink from './EmailLink';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -28,7 +29,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-[#8C8C8C] mt-2 max-w-sm font-sans">
-              Full Stack (MERN) Developer &amp; QA Automation Engineer crafting resilient digital architectures and automated test suites.
+              Full Stack (MERN) Developer &amp; Software Tester (Manual &amp; Automation) crafting resilient digital architectures and automated test suites.
             </p>
           </div>
 
@@ -61,13 +62,12 @@ export default function Footer() {
             >
               <Code className="w-4 h-4" />
             </a>
-            <a
-              href={`mailto:${personalInfo.email}`}
-              aria-label="Send Email"
+            <EmailLink
+              ariaLabel="Email Kameshj"
               className="w-10 h-10 rounded-full bg-dark-900 border border-gold-500/20 hover:border-gold-400 flex items-center justify-center text-[#A3A3A3] hover:text-[#FFF1B8] hover:shadow-gold-sm transition-all"
             >
               <Mail className="w-4 h-4" />
-            </a>
+            </EmailLink>
           </div>
 
           {/* Back to top button */}

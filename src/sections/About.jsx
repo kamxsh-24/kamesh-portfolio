@@ -6,10 +6,10 @@ import { useRole } from '../context/RoleContext';
 import ProfilePhoto from '../components/ProfilePhoto';
 
 export default function About() {
-  const { role, isFullStack, isQA, isSDE } = useRole();
+  const { role, isFullStack, isTesting, isSDE } = useRole();
   const currentAbout = aboutContent[role] || aboutContent.fullstack;
 
-  const modeBadge = isFullStack ? 'MERN Focus' : isQA ? 'QA Focus' : 'SDE Focus';
+  const modeBadge = isFullStack ? 'MERN Focus' : isTesting ? 'Testing Focus' : 'SDE Focus';
 
   return (
     <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
@@ -49,7 +49,7 @@ export default function About() {
 
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
               {/* Photo in About section */}
-              <div className="shrink-0">
+              <div className="shrink-0 flex-shrink-0">
                 <ProfilePhoto variant="about" />
               </div>
 

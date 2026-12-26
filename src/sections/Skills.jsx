@@ -15,17 +15,17 @@ const iconMap = {
 };
 
 export default function Skills() {
-  const { role, isFullStack, isQA, isSDE } = useRole();
+  const { role, isFullStack, isTesting, isSDE } = useRole();
 
   // Dynamic category ordering based on active role
   // SDE: Programming -> Core Concepts -> Backend -> Frontend -> Databases -> Tools -> Testing
   // Full Stack: Frontend -> Backend -> Databases -> Programming -> Tools -> Testing -> Core Concepts
-  // QA: Testing -> Tools -> Programming -> Backend -> Databases -> Frontend -> Core Concepts
+  // Testing: Testing -> Tools -> Programming -> Backend -> Databases -> Frontend -> Core Concepts
   const sdeOrder = ['programming', 'core', 'backend', 'frontend', 'databases', 'tools', 'testing'];
   const fullstackOrder = ['frontend', 'backend', 'databases', 'programming', 'tools', 'testing', 'core'];
-  const qaOrder = ['testing', 'tools', 'programming', 'backend', 'databases', 'frontend', 'core'];
+  const testingOrder = ['testing', 'tools', 'programming', 'backend', 'databases', 'frontend', 'core'];
 
-  const targetOrder = isSDE ? sdeOrder : isQA ? qaOrder : fullstackOrder;
+  const targetOrder = isSDE ? sdeOrder : isTesting ? testingOrder : fullstackOrder;
 
   const sortedCategories = [...skillsCategories].sort((a, b) => {
     const indexA = targetOrder.indexOf(a.id);
@@ -35,8 +35,8 @@ export default function Skills() {
 
   const roleLabel = isSDE
     ? 'Software Development & Core CS'
-    : isQA
-    ? 'QA & Playwright Automation'
+    : isTesting
+    ? 'Software Testing (Manual & Automation)'
     : 'Full Stack Development (MERN)';
 
   return (

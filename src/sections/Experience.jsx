@@ -59,14 +59,18 @@ export default function Experience() {
                 <h3 className="font-serif text-2xl font-bold text-[#FFF1B8]">
                   {exp.role}
                 </h3>
-                <h4 className="text-sm font-semibold text-gold-400 font-mono mt-0.5">
-                  {exp.company}
-                </h4>
+                {exp.company && (
+                  <h4 className="text-sm font-semibold text-gold-400 font-mono mt-0.5">
+                    {exp.company}
+                  </h4>
+                )}
 
                 {/* Badge Note */}
-                <p className="text-[11px] font-mono text-gold-500/80 mt-2 bg-dark-900/60 p-2 rounded-lg border border-gold-500/15">
-                  ✦ {exp.badge}
-                </p>
+                {exp.badge && (
+                  <p className="text-[11px] font-mono text-gold-500/80 mt-2 bg-dark-900/60 p-2 rounded-lg border border-gold-500/15">
+                    ✦ {exp.badge}
+                  </p>
+                )}
 
                 {/* Description */}
                 <p className="text-[#CCCCCC] text-sm leading-relaxed mt-4">
@@ -74,14 +78,16 @@ export default function Experience() {
                 </p>
 
                 {/* Bullet points */}
-                <div className="mt-5 space-y-2">
-                  {exp.keyPoints.map((pt, pIdx) => (
-                    <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#A3A3A3]">
-                      <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </div>
-                  ))}
-                </div>
+                {exp.keyPoints?.length > 0 && (
+                  <div className="mt-5 space-y-2">
+                    {exp.keyPoints.map((pt, pIdx) => (
+                      <div key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#A3A3A3]">
+                        <CheckCircle2 className="w-4 h-4 text-gold-400 shrink-0 mt-0.5" />
+                        <span>{pt}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Certificate Lightbox Trigger (if available) */}

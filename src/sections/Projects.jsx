@@ -6,27 +6,27 @@ import { useRole } from '../context/RoleContext';
 import ProjectModal from '../components/ProjectModal';
 
 export default function Projects() {
-  const { role, isFullStack, isQA, isSDE } = useRole();
+  const { role, isFullStack, isTesting, isSDE } = useRole();
   const [selectedProject, setSelectedProject] = useState(null);
 
   // Dynamic project sorting according to current active role
-  // SDE: 1) PMSS MERN, 2) Lapwise MERN, 3) PMSS QA, 4) Lapwise QA
-  // QA: 1) PMSS QA, 2) Lapwise QA, 3) PMSS MERN, 4) Lapwise MERN
-  // Full Stack: 1) PMSS MERN, 2) Lapwise MERN, 3) PMSS QA, 4) Lapwise QA
+  // SDE: 1) PMSS MERN, 2) Lapwise MERN, 3) PMSS Testing, 4) Lapwise Testing
+  // Testing: 1) PMSS Testing, 2) Lapwise Testing, 3) PMSS MERN, 4) Lapwise MERN
+  // Full Stack: 1) PMSS MERN, 2) Lapwise MERN, 3) PMSS Testing, 4) Lapwise Testing
   const sortedProjects = [...projectsData].sort((a, b) => {
     if (isSDE) {
       return a.featuredOrder.sde - b.featuredOrder.sde;
     }
-    if (isQA) {
-      return a.featuredOrder.qa - b.featuredOrder.qa;
+    if (isTesting) {
+      return a.featuredOrder.testing - b.featuredOrder.testing;
     }
     return a.featuredOrder.fullstack - b.featuredOrder.fullstack;
   });
 
   const perspectiveLabel = isSDE
     ? 'Software Development & Architecture'
-    : isQA
-    ? 'QA & Playwright Automation'
+    : isTesting
+    ? 'Software Testing (Manual & Automation)'
     : 'Full Stack Development (MERN)';
 
   return (
@@ -93,7 +93,7 @@ export default function Projects() {
         <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <AnimatePresence>
             {sortedProjects.map((project, idx) => {
-              const isQACard = project.roleTag === 'qa';
+              const isTestingCard = project.roleTag === 'testing';
               const displaySummary = isSDE && project.id === 'pmss-fullstack' && project.sdeDescription
                 ? project.sdeDescription
                 : project.summary;
@@ -117,12 +117,12 @@ export default function Projects() {
                       <div className="flex items-center gap-2">
                         <span
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium border ${
-                            isQACard
+                            isTestingCard
                               ? 'bg-purple-950/40 border-purple-500/40 text-purple-200'
                               : 'bg-gold-950/40 border-gold-500/40 text-gold-200'
                           }`}
                         >
-                          {isQACard ? (
+                          {isTestingCard ? (
                             <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
                           ) : (
                             <Code2 className="w-3.5 h-3.5 text-gold-400" />

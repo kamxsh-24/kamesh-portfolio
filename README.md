@@ -1,6 +1,6 @@
 # Kamesh J – Luxury "Black & Gold" Portfolio Website
 
-> A production-ready, ultra-responsive single-page portfolio crafted for **Kamesh J** — showcasing **Full Stack Developer (MERN)**, **QA Automation Engineer**, and **Software Developer (SDE)** capabilities with an opulent black-and-gold design aesthetic, silky smooth animations, and role switching.
+> A production-ready, ultra-responsive single-page portfolio crafted for **Kamesh J** — showcasing **Full Stack Developer (MERN)**, **Software Testing (Manual & Automation)**, and **Software Developer (SDE)** capabilities with an opulent black-and-gold design aesthetic, silky smooth animations, and role switching.
 
 ---
 
@@ -8,10 +8,10 @@
 
 - **Luxury Black & Gold Aesthetics**: Deep obsidian and charcoal background (`#070707`, `#111111`) complemented by metallic gold gradients (`#D4AF37`, `#F5D77A`, `#B8860B`, `#FFF1B8`), frosted glassmorphism, and subtle ambient glows.
 - **Dynamic 3-Domain Role Switcher**:
-  - Seamlessly toggle across **Full Stack Developer**, **QA Automation Engineer**, and **Software Developer**.
+  - Seamlessly toggle across **Full Stack Developer**, **Software Testing (Manual & Automation)**, and **Software Developer**.
   - Automatically re-orders featured projects and technical skills.
-  - Dynamically updates the hero tagline, bio summary, rotating roles, and resume download button (**MERN Resume**, **QA Resume**, **SDE Resume**).
-  - Mode pill in the navbar and mobile menu reflects active domain: `Mode: Full Stack`, `Mode: QA`, `Mode: SDE`.
+  - Dynamically updates the hero tagline, bio summary, rotating roles, and resume download button (**MERN Resume**, **Testing Resume**, **SDE Resume**).
+  - Mode pill in the navbar and mobile menu reflects active domain: `Mode: Full Stack`, `Mode: Testing`, `Mode: SDE`.
 - **Profile Photo Avatar**:
   - Premium circular avatar frame with a rotating gold gradient ring and subtle float animation.
   - Image loaded from `/public/profile.jpg` (or graceful fallback monogram `K` if missing).
@@ -131,7 +131,7 @@ You can also place a PDF at `/public/resumes/Kamesh_SDE_Resume.pdf`.
 │   │   ├── CertificateLightbox.jsx # Certificate preview lightbox
 │   │   └── Footer.jsx           # Brand footer & back to top
 │   ├── context/
-│   │   └── RoleContext.jsx      # Role state management ('fullstack' | 'qa' | 'sde')
+│   │   └── RoleContext.jsx      # Role state management ('fullstack' | 'testing' | 'sde')
 │   ├── data/
 │   │   └── portfolioData.js     # Single source of truth for all content
 │   ├── sections/
@@ -139,7 +139,7 @@ You can also place a PDF at `/public/resumes/Kamesh_SDE_Resume.pdf`.
 │   │   ├── About.jsx            # Dynamic role bio + avatar + quick facts
 │   │   ├── Skills.jsx           # Categorized skills with dynamic sorting
 │   │   ├── Projects.jsx         # Project cards + LeetCode highlight
-│   │   ├── Experience.jsx       # Cognifyz internship & SIH hackathon
+│   │   ├── Experience.jsx       # Skyappz & Cognifyz internships
 │   │   ├── Education.jsx        # Gold timeline with scores
 │   │   ├── Certifications.jsx   # Grid of 3 certificates with lightbox
 │   │   ├── CodingProfiles.jsx   # LeetCode & GitHub cards

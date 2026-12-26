@@ -7,6 +7,7 @@ import ScrollProgress from './components/ScrollProgress';
 import GoldCanvas from './components/GoldCanvas';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import EmailToast from './components/EmailToast';
 
 // Sections
 import Hero from './sections/Hero';
@@ -58,6 +59,9 @@ export default function App() {
 
       {/* Top Gold Scroll Progress Bar */}
       <ScrollProgress />
+
+      {/* Gold Clipboard Toast */}
+      <EmailToast />
 
       {/* 60fps Gold Dust Canvas Ambient Effect */}
       <GoldCanvas />

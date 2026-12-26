@@ -5,9 +5,10 @@ import { personalInfo, certificationsData, projectsData } from '../data/portfoli
 import { useRole } from '../context/RoleContext';
 import RoleSwitcher from '../components/RoleSwitcher';
 import ProfilePhoto from '../components/ProfilePhoto';
+import EmailLink from '../components/EmailLink';
 
 export default function Hero() {
-  const { resume, role, isFullStack, isQA, isSDE } = useRole();
+  const { resume, role, isFullStack, isTesting, isSDE } = useRole();
   const [roleIndex, setRoleIndex] = useState(0);
 
   // Dynamic rotating roles according to perspective
@@ -56,7 +57,7 @@ export default function Hero() {
         <div className="w-full flex flex-col lg:grid lg:grid-cols-12 lg:gap-8 xl:gap-12 lg:items-end items-center">
           
           {/* RIGHT COLUMN on desktop (photo) / FIRST on mobile-tablet */}
-          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end items-end w-full mb-10 lg:mb-0">
+          <div className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end items-end w-full mb-10 lg:mb-0 bg-transparent border-none outline-none shadow-none overflow-visible">
             <ProfilePhoto variant="hero" />
           </div>
 
@@ -151,7 +152,7 @@ export default function Hero() {
                 aria-label={`Download ${resume.title}`}
               >
                 <FileDown className="w-4 h-4 text-gold-400 group-hover:-translate-y-0.5 transition-transform" />
-                <span>{resume.buttonLabel || `Download Resume (${isFullStack ? 'MERN' : isQA ? 'QA' : 'SDE'})`}</span>
+                <span>{resume.buttonLabel || `Download Resume (${isFullStack ? 'MERN' : isTesting ? 'Testing' : 'SDE'})`}</span>
               </a>
 
               {/* Contact Me CTA */}
@@ -198,13 +199,12 @@ export default function Hero() {
               >
                 <Code className="w-4 h-4" />
               </a>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                aria-label="Send Email"
+              <EmailLink
+                ariaLabel="Email Kameshj"
                 className="p-3 rounded-full bg-dark-900/80 border border-gold-500/20 text-[#A3A3A3] hover:text-[#FFF1B8] hover:border-gold-400 hover:shadow-gold-sm transition-all duration-300"
               >
                 <Mail className="w-4 h-4" />
-              </a>
+              </EmailLink>
             </motion.div>
           </div>
         </div>

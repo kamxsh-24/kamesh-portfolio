@@ -1,12 +1,17 @@
 // SDE Resume URL (Can be replaced with Google Drive or hosted PDF link)
 export const SDE_RESUME_URL = "/resumes/Kamesh_SDE_Resume.pdf";
 
+// Single source of truth for email contact
+export const EMAIL = "kameshj001@gmail.com";
+export const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=Hello%20Kamesh`;
+export const MAILTO_URL = `mailto:${EMAIL}?subject=Hello%20Kamesh`;
+
 export const personalInfo = {
   name: "Kamesh J",
-  title: "Full Stack Developer & QA Automation Engineer",
+  title: "Full Stack Developer & Software Tester (Manual & Automation)",
   taglines: {
     fullstack: "I build responsive full-stack web apps and make sure they work flawlessly through manual and automated testing.",
-    qa: "I build responsive full-stack web apps and make sure they work flawlessly through manual and automated testing.",
+    testing: "I build responsive full-stack web apps and make sure they work flawlessly through manual and automated testing.",
     sde: "I build scalable software with strong problem-solving, data structures and algorithms, and clean full-stack engineering."
   },
   tagline: "I build responsive full-stack web apps and make sure they work flawlessly through manual and automated testing.",
@@ -16,8 +21,8 @@ export const personalInfo = {
       "React.js & Node.js Engineer",
       "RESTful API & Database Designer"
     ],
-    qa: [
-      "QA Automation Tester",
+    testing: [
+      "Software Tester (Manual & Automation)",
       "Playwright Automation Specialist",
       "API Testing & STLC Specialist"
     ],
@@ -30,13 +35,13 @@ export const personalInfo = {
   location: "Coimbatore, Tamil Nadu, India",
   educationStatus: "B.Tech IT (2023–2027) · Sri Shakthi Institute of Engineering and Technology",
   availability: "Open to Full Stack, QA & Software Developer roles / internships",
-  email: "kameshj001@gmail.com",
+  email: EMAIL,
   phone: "+91-9944880294",
   socials: {
     github: "https://github.com/kamxsh-24",
     linkedin: "https://www.linkedin.com/in/kamesh-profile/",
     leetcode: "https://leetcode.com/u/kamesh_55/",
-    email: "mailto:kameshj001@gmail.com"
+    email: MAILTO_URL
   },
   resumes: {
     fullstack: {
@@ -44,9 +49,9 @@ export const personalInfo = {
       buttonLabel: "Download Resume (MERN)",
       link: "https://drive.google.com/file/d/1gHJnLi4_z_o0aMjiqcN-jAloph9_GKzZ/view?usp=drive_link"
     },
-    qa: {
-      title: "QA Resume",
-      buttonLabel: "Download Resume (QA)",
+    testing: {
+      title: "Testing Resume",
+      buttonLabel: "Download Resume (Testing)",
       link: "https://drive.google.com/file/d/1BWUHsqnvGfRQ85vf1CQ8SdaRrDGlDZ3D/view?usp=drive_link"
     },
     sde: {
@@ -69,9 +74,9 @@ export const aboutContent = {
       "RESTful API design & comprehensive Postman validation"
     ]
   },
-  qa: {
-    heading: "Quality Assurance & Automation Engineer",
-    badge: "QA & Playwright Specialist",
+  testing: {
+    heading: "Software Testing (Manual & Automation) Engineer",
+    badge: "Software Testing & Playwright Specialist",
     bio: "QA Tester with hands-on experience in manual testing, API testing with Postman and end-to-end automation using Playwright and JavaScript. Skilled in test case design, bug reporting, defect life cycle and Page Object Model, with a good understanding of SDLC and STLC. MERN background helps in understanding application logic, validating REST APIs and databases with SQL, and reproducing defects accurately.",
     highlightPoints: [
       "Robust Page Object Model (POM) architectures with reusable locators & assertions",
@@ -217,7 +222,11 @@ export const skillsCategories = [
       { name: "Test Case Design & Test Plan", level: 94, tag: "STLC" },
       { name: "Bug Reporting & Defect Life Cycle", level: 92, tag: "Jira / GitHub" },
       { name: "SDLC & STLC", level: 95, tag: "Methodology" },
-      { name: "HTML Test Reports", level: 90, tag: "Analytics" }
+      { name: "HTML Test Reports", level: 90, tag: "Analytics" },
+      { name: "Appium" },
+      { name: "Claude Code" },
+      { name: "Firebase" },
+      { name: "Momentic" }
     ]
   }
 ];
@@ -229,7 +238,7 @@ export const projectsData = [
     subtitle: "Full Stack MERN Application",
     category: "Full Stack",
     roleTag: "fullstack",
-    featuredOrder: { fullstack: 1, sde: 1, qa: 3 },
+    featuredOrder: { fullstack: 1, sde: 1, testing: 3 },
     summary: "Full-stack scholarship management system where students apply for scholarships and administrators review, verify and manage applications.",
     sdeDescription: "Engineered a full-stack scholarship management system where students apply for scholarships and administrators review, verify and manage applications, with JWT authentication, protected routes, role-based access, and efficient search and filtering in MongoDB (Mongoose).",
     description: "A comprehensive, high-security portal engineered to streamline Prime Minister's Special Scholarship processing. Features robust student application submission, administrative verification workflows, document tracking, and secure status querying. Built with a scalable RESTful API architecture on Node.js/Express with JWT session management and Mongoose schema models.",
@@ -252,7 +261,7 @@ export const projectsData = [
     subtitle: "Intelligent Laptop Recommendation System (MERN)",
     category: "Full Stack",
     roleTag: "fullstack",
-    featuredOrder: { fullstack: 2, sde: 2, qa: 4 },
+    featuredOrder: { fullstack: 2, sde: 2, testing: 4 },
     summary: "Full-stack product recommendation system that suggests laptops based on user preferences and requirements.",
     description: "An intelligent e-commerce decision-making platform that simplifies laptop purchasing by analyzing user budget, technical needs (gaming, coding, business, creative), and hardware specifications. Provides dynamic multi-criteria filtering, instant comparison matrices, and responsive catalog browsing.",
     keyFeatures: [
@@ -270,11 +279,11 @@ export const projectsData = [
   },
   {
     id: "pmss-qa",
-    title: "PMSS Scholarship Portal – QA Automation",
+    title: "PMSS Scholarship Portal – Software Testing (Manual & Automation)",
     subtitle: "End-to-End Test Automation with Playwright",
-    category: "QA Automation",
-    roleTag: "qa",
-    featuredOrder: { fullstack: 3, sde: 3, qa: 1 },
+    category: "Software Testing",
+    roleTag: "testing",
+    featuredOrder: { fullstack: 3, sde: 3, testing: 1 },
     summary: "Designed test cases and automated 7+ end-to-end workflows (registration, login, profile, scholarship application, document upload, tracking, logout).",
     description: "Enterprise-grade automated test suite ensuring zero-defect deployments for the PMSS portal. Architected a maintainable Page Object Model (POM) in JavaScript using Playwright, decoupling locators from test logic and covering critical negative, boundary, and edge conditions across student and admin journeys.",
     keyFeatures: [
@@ -287,16 +296,16 @@ export const projectsData = [
     tech: ["Playwright", "JavaScript", "Node.js", "Postman", "Page Object Model", "Manual Testing"],
     liveUrl: "https://prime-minister-special-scholarship-portal.onrender.com/",
     githubUrl: "https://github.com/kamxsh-24",
-    badge: "QA Automation",
+    badge: "Testing",
     highlight: "7+ End-to-End Automated Workflows + Postman API Suite"
   },
   {
     id: "lapwise-qa",
-    title: "Lapwise – QA Testing & Verification",
+    title: "Lapwise – Software Testing (Manual & Automation)",
     subtitle: "Test Strategy, Manual & Playwright Automation",
-    category: "QA Automation",
-    roleTag: "qa",
-    featuredOrder: { fullstack: 4, sde: 4, qa: 2 },
+    category: "Software Testing",
+    roleTag: "testing",
+    featuredOrder: { fullstack: 4, sde: 4, testing: 2 },
     summary: "Test plan and manual test cases for search, filtering, comparison and recommendations including negative and boundary scenarios.",
     description: "Comprehensive quality assurance strategy for the Lapwise recommendation engine. Included exhaustive test case design for multi-parameter filtering, validation of edge cases (e.g. empty results, contradictory filters), automated regression runs with Playwright, and backend API sanity testing.",
     keyFeatures: [
@@ -309,12 +318,18 @@ export const projectsData = [
     tech: ["Playwright", "JavaScript", "Postman", "Manual Testing", "POM"],
     liveUrl: "https://lapwise-x.onrender.com/",
     githubUrl: "https://github.com/kamxsh-24",
-    badge: "QA Testing",
+    badge: "Testing",
     highlight: "Boundary Testing & Automated UI Workflows"
   }
 ];
 
 export const experienceData = [
+  {
+    role: "QA Intern – Skyappz, Coimbatore",
+    period: "1 Month",
+    type: "Internship",
+    description: "Completed a QA internship, working on manual testing, defect reporting, and test automation in a real project environment."
+  },
   {
     role: "Frontend Development Intern",
     company: "Cognifyz Technologies",
@@ -329,20 +344,6 @@ export const experienceData = [
       "Built cross-browser responsive frontend interfaces with semantic HTML5 and clean CSS3",
       "Implemented dynamic client-side interactions and DOM manipulation using modern JavaScript",
       "Received formal completion certification citing exceptional work ethic and attention to detail"
-    ]
-  },
-  {
-    role: "Inter-College Selected Team Participant",
-    company: "Smart India Hackathon (SIH)",
-    period: "Hackathon Edition 2024–2025",
-    type: "Innovation Hackathon",
-    location: "Sri Shakthi Institute of Engineering and Technology",
-    badge: "Problem Statement: SIH1728",
-    description: "Selected at Inter-College Level for Problem Statement ID SIH1728 – 'Development of a Paperless Scholarship Disbursement System for PMSSS'.",
-    keyPoints: [
-      "Spearheaded technical conceptualization of paperless student application workflows",
-      "Designed data schemas and security paradigms for digital document verification",
-      "Pitched architecture to institutional evaluation panel, securing institutional qualification"
     ]
   }
 ];

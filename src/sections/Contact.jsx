@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, FileDown, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, EMAIL } from '../data/portfolioData';
 import { useRole } from '../context/RoleContext';
+import EmailLink from '../components/EmailLink';
 
 export default function Contact() {
   const { resume } = useRole();
@@ -103,7 +104,7 @@ export default function Contact() {
       window.open(mailtoUrl, '_blank');
 
       setStatus('success');
-      setNotice('Formspree endpoint not configured; opened draft in your email client for kameshj001@gmail.com.');
+      setNotice(`Formspree endpoint not configured; opened draft in your email client for ${EMAIL}.`);
       setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
 
       confetti({
@@ -151,8 +152,8 @@ export default function Contact() {
 
               <div className="space-y-4">
                 {/* Email */}
-                <a
-                  href={`mailto:${personalInfo.email}`}
+                <EmailLink
+                  ariaLabel="Email Kameshj"
                   className="flex items-center gap-4 p-3.5 rounded-xl bg-dark-900/80 border border-gold-500/15 hover:border-gold-400/50 hover:bg-dark-850 transition-all group"
                 >
                   <div className="w-10 h-10 rounded-lg bg-dark-950 border border-gold-500/25 flex items-center justify-center text-gold-400 group-hover:scale-105 transition-transform shrink-0">
@@ -163,10 +164,10 @@ export default function Contact() {
                       Direct Email
                     </span>
                     <span className="text-sm font-semibold text-[#E5E5E5] group-hover:text-[#FFF1B8] transition-colors truncate block">
-                      {personalInfo.email}
+                      {EMAIL}
                     </span>
                   </div>
-                </a>
+                </EmailLink>
 
                 {/* Phone */}
                 <a
@@ -225,13 +226,13 @@ export default function Contact() {
                 </a>
 
                 <a
-                  href={personalInfo.resumes.qa.link}
+                  href={personalInfo.resumes.testing.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2.5 rounded-xl bg-dark-900 border border-gold-500/30 hover:border-gold-300 text-center text-xs font-semibold text-[#FFF1B8] hover:bg-gold-500/10 transition-all flex items-center justify-center gap-2 shadow-gold-sm"
                 >
                   <FileDown className="w-4 h-4 text-gold-400" />
-                  Download QA Resume
+                  Download Testing Resume
                 </a>
 
                 <a
@@ -426,7 +427,7 @@ export default function Contact() {
                   >
                     <div className="flex items-center gap-2.5">
                       <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-                      <span>Unable to send right now. Please retry or email directly at kameshj001@gmail.com</span>
+                      <span>Unable to send right now. Please retry or email directly at {EMAIL}</span>
                     </div>
                     <button
                       type="button"
